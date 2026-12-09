@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InstaSpeed</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon-48.png" alt="InstaSpeed" class="brand-icon" />
+          <div class="brand-text">
+            <h1>InstaSpeed</h1>
+            <span class="subtitle">Exclusivo para Instagram</span>
+          </div>
+        </div>
+        <label class="switch" title="Ativar ou desativar no Instagram">
+          <input type="checkbox" id="enabledToggle" />
+          <span class="slider-track"></span>
+        </label>
+      </header>
+
+      <div class="status-banner" id="statusBanner">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Verificando aba atual...</span>
+      </div>
+
+      <section class="card speed-card" id="speedCard">
+        <div class="speed-row">
+          <button type="button" class="step-btn" id="decBtn" title="Diminuir velocidade (S)">−</button>
+          <button type="button" class="speed-display" id="speedToggleBtn" title="Alternar 1x / favorita (R)">
+            1.5x
+          </button>
+          <button type="button" class="step-btn" id="incBtn" title="Aumentar velocidade (D)">+</button>
+        </div>
+
+        <div class="range-wrap">
+          <input
+            type="range"
+            id="speedSlider"
+            min="0.25"
+            max="4"
+            step="0.05"
+            value="1.5"
+            aria-label="Velocidade de reprodução"
+          />
+          <div class="range-labels">
+            <span>0.25x</span>
+            <span>1x</span>
+            <span>2x</span>
+            <span>3x</span>
+            <span>4x</span>
+          </div>
+        </div>
+
+        <div class="presets" id="presetsGrid"></div>
+      </section>
+
+      <section class="card scope-card">
+        <div class="section-label">Onde acelerar</div>
+        <div class="segmented" role="radiogroup" aria-label="Escopo no Instagram">
+          <button type="button" class="seg-btn" data-scope="all" id="scopeAllBtn">Todo o Instagram</button>
+          <button type="button" class="seg-btn" data-scope="stories" id="scopeStoriesBtn">Apenas Stories</button>
+        </div>
+      </section>
+
+      <section class="card options-card">
+        <div class="option-row">
+          <div class="option-info">
+            <span class="option-title">Controle flutuante na tela</span>
+            <button type="button" class="link-btn hidden" id="resetPosBtn">Resetar posição</button>
+          </div>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="overlayToggle" />
+            <span class="slider-track"></span>
+          </label>
+        </div>
+
+        <div class="option-row">
+          <div class="option-info">
+            <span class="option-title">Atalhos de teclado</span>
+            <span class="option-desc">Bloqueados ao digitar em DMs e respostas</span>
+          </div>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="shortcutsToggle" />
+            <span class="slider-track"></span>
+          </label>
+        </div>
+
+        <div class="option-row">
+          <div class="option-info">
+            <span class="option-title">Preservar tom da voz</span>
+          </div>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="pitchToggle" />
+            <span class="slider-track"></span>
+          </label>
+        </div>
+
+        <div class="option-row">
+          <div class="option-info">
+            <span class="option-title">Incremento dos botões</span>
+          </div>
+          <div class="step-choices" id="stepChoices">
+            <button type="button" class="mini-chip" data-step="0.1">0.1x</button>
+            <button type="button" class="mini-chip" data-step="0.25">0.25x</button>
+            <button type="button" class="mini-chip" data-step="0.5">0.5x</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span class="kbd-hint"><kbd>S</kbd> −</span>
+        <span class="kbd-hint"><kbd>D</kbd> +</span>
+        <span class="kbd-hint"><kbd>R</kbd> 1x/fav</span>
+        <span class="kbd-hint"><kbd>V</kbd> pill</span>
+      </footer>
+    </main>
+
+    <script src="shared/core.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
